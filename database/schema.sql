@@ -41,13 +41,13 @@ INSERT INTO users (username, password) VALUES
 
 -- Insert 10 movies
 INSERT INTO movies (movie_name) VALUES
-('movie1'),
-('movie2'),
-('movie3'),
-('movie4'),
-('movie5'),
-('movie6'),
-('movie7'),
-('movie8'),
-('movie9'),
-('movie10');
+('The Shawshank Redemption'),
+('The Godfather'),
+('The Dark Knight'),
+('Pulp Fiction'),
+('Forrest Gump'),
+('Inception'),
+('The Matrix'),
+('Interstellar'),
+('The Lord of the Rings'),
+('Fight Club');

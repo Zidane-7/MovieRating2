@@ -31,14 +31,25 @@
             <input type="submit" value="Submit Rating">
         </form>
         
-        <% if (request.getParameter("error") != null) { %>
-            <p class="error">Invalid rating! Please enter a value between 1 and 5.</p>
-        <% } %>
+        <% 
+            String error = request.getParameter("error");
+            if (error != null) { 
+                if ("deleteFailed".equals(error)) {
+        %>
+                    <p class="error">Failed to delete user!</p>
+        <%      } else { %>
+                    <p class="error">Invalid rating! Please enter a value between 1 and 5.</p>
+        <%      }
+            }
+        %>
         
         <div class="links">
             <a href="viewRatings.jsp">View All Ratings</a> | 
-            <a href="logout">Logout</a>
+            <a href="logout">Logout</a> | 
+            <a href="#" onclick="if(confirm('Are you sure you want to delete your account? This action cannot be undone.')) { document.getElementById('deleteForm').submit(); } return false;">Delete Account</a>
         </div>
+        
+        <form id="deleteForm" action="deleteUser" method="post" style="display: none;"></form>
     </div>
 </body>
 </html>
